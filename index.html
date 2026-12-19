@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猜成语直播助手 · 网页体验版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="web-shell">
+    <!-- 工具栏：参考版结构 + 答案输入框 -->
+    <div class="web-toolbar">
+      <div class="web-title">
+        <span class="web-logo">成</span>
+        猜成语 <span>网页体验版</span>
+      </div>
+      <div class="web-tabs">
+        <button id="tab-display" class="active" data-view="display">大屏观众视角</button>
+        <button id="tab-host" data-view="host">主播控制台</button>
+      </div>
+      <div class="web-actions">
+        <form id="answer-form" class="answer-form" autocomplete="off">
+          <input id="answer-input" type="text" placeholder="输入成语抢答…" aria-label="输入答案" />
+          <button type="submit" class="primary" title="以观众身份发送弹幕抢答">发送抢答</button>
+        </form>
+        <label class="switch" title="自动模拟观众弹幕演示全链路">
+          <input id="autofeed" type="checkbox" /> 自动弹幕
+        </label>
+        <button id="btn-correct" title="以观众身份注入正确答案">✓ 正确答案</button>
+        <button id="btn-noise" title="注入干扰弹幕">✕ 干扰弹幕</button>
+        <button id="btn-random" class="primary" title="随机抽题并开始倒计时">⟳ 随机开局</button>
+        <button id="btn-live" title="接入抖音直播实时弹幕（需先启动 douyinLive 侧车）">◉ 直播弹幕</button>
+      </div>
+    </div>
+
+    <!-- 直播弹幕配置条（默认隐藏，点「直播弹幕」展开） -->
+    <div id="live-bar" class="live-bar" hidden>
+      <div class="live-field">
+        <label for="live-room">直播间号 web_rid</label>
+        <input id="live-room" type="text" placeholder="填入直播间 web_rid" value="" />
+      </div>
+      <div class="live-field live-field-sm">
+        <label for="live-port">侧车端口</label>
+        <input id="live-port" type="number" value="1088" min="1" max="65535" />
+      </div>
+      <div class="live-field live-field-cookie">
+        <label for="live-cookie">Cookie（可选，游客态可留空）</label>
+        <input id="live-cookie" type="password" placeholder="需要已登录态时粘贴" />
+      </div>
+      <button id="btn-live-connect" class="primary">连接</button>
+      <button id="btn-live-disconnect" disabled>断开</button>
+      <span id="live-status" class="live-status">未连接</span>
+      <span class="live-hint">侧车未启动？见 README「接入实时弹幕」一节</span>
+    </div>
+
+    <div class="web-body">
+      <!-- ============ 大屏观众视角 ============ -->
+      <div id="view-display" class="view-pane">
+        <div class="display-frame">
+          <div class="display-inner">
+            <div class="display-fit">
+              <div class="display-canvas">
+                <div id="display-root" class="display-app"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 主播控制台 ============ -->
+      <div id="view-host" class="view-pane" hidden>
+        <div class="host-frame">
+          <div id="host-root" class="host-app"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 答案发送反馈提示 -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="questions.js"></script>
+  <script src="engine.js"></script>
+  <script src="live-adapter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

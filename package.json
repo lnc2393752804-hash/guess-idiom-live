@@ -1,0 +1,17 @@
+{
+  "name": "guess-idiom-web-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "猜成语网页小游戏：双击即玩，可接入抖音直播实时弹幕",
+  "scripts": {
+    "test:engine": "node tools/test-engine.js",
+    "test:live": "node tools/test-live-adapter.js",
+    "test:browser": "node tools/browser-check.cjs",
+    "test:browser:live": "node tools/browser-check-live.cjs",
+    "test:ws": "node tools/test-ws-file-origin.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0",
+    "ws": "^8.18.0"
+  }
+}
